@@ -4,24 +4,25 @@
 #define WIDTH 50
 #include"Stack.hpp"
 
-enum Way
+enum Direction
 {
-    UP,
-    RIGHT,
     DOWN,
-    LEFT
+    LEFT,
+    UP,
+    RIGHT
 };
 
 class Maze
 {
 private:
-    Stack <HEIGHT*WIDTH> road;
+    Stack road;
     char map[HEIGHT][WIDTH];
     Coord startCoord;
     Coord finishCoord;
 
     bool isFinished();
     void drawMap();
+    void resetMap();
 
 public:
     bool loadMap();

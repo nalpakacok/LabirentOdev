@@ -1,7 +1,8 @@
 #ifndef STACK_HPP
 #define STACK_HPP
+#define MAXVALUE 1000
 #include "Coord.hpp"
-template <int MAXVALUE>
+
 class Stack
 {
     Coord item[MAXVALUE];
