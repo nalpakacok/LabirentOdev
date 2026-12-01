@@ -15,4 +15,7 @@ void Coord::setY(int _y)
 {
     y = _y;
 }
-
+bool Coord::operator==(const Coord &_coord)
+{
+    return ((this->getX() == _coord.getX()) && (this->getY() == _coord.getY())) ? true : false;
+}

@@ -1,6 +1,6 @@
 #include "Stack.hpp"
 template <int MAXVALUE>
-void Stack<MAXVALUE>::push(Coord _item)
+void Stack<MAXVALUE>::push(const Coord &_item)
 {
     if (topIndex >= MAXVALUE - 1)
         return;
@@ -8,7 +8,7 @@ void Stack<MAXVALUE>::push(Coord _item)
     topIndex++;
 }
 template <int MAXVALUE>
-bool Stack<MAXVALUE>::isEmpty()
+bool Stack<MAXVALUE>::isEmpty() const
 {
     if (topIndex == -1)
         return true;
@@ -18,15 +18,15 @@ bool Stack<MAXVALUE>::isEmpty()
 template <int MAXVALUE>
 void Stack<MAXVALUE>::pop()
 {
-    if (isEmpty())
+    if (!isEmpty())
         topIndex--;
-    else
-        return;
 }
 template <int MAXVALUE>
-Coord Stack<MAXVALUE>::top()
+Coord Stack<MAXVALUE>::top() const
 {
-    return item[topIndex];
+    if (!isEmpty())
+        return item[topIndex];
+    return Coord();
 }
 template <int MAXVALUE>
 void Stack<MAXVALUE>::clear()

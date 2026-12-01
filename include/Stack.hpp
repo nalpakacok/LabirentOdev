@@ -1,19 +1,18 @@
 #ifndef STACK_HPP
 #define STACK_HPP
 #include "Coord.hpp"
-template<int MAXVALUE>
+template <int MAXVALUE>
 class Stack
 {
     Coord item[MAXVALUE];
     int topIndex = -1;
 
 public:
-    void push(Coord);
+    void push(const Coord &);
     void pop();
-    Coord top();
+    Coord top() const;
     void clear();
-    bool isEmpty();
-    Stack();
+    bool isEmpty() const;
 };
 
 #endif
