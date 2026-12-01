@@ -2,6 +2,7 @@
 #define MAZE_HPP
 #define HEIGHT 20
 #define WIDTH 50
+#include"Stack.hpp"
 
 enum Way
 {
@@ -14,7 +15,7 @@ enum Way
 class Maze
 {
 private:
-    Stack road;
+    Stack <HEIGHT*WIDTH> road;
     char map[HEIGHT][WIDTH];
     Coord startCoord;
     Coord finishCoord;

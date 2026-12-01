@@ -1,19 +1,19 @@
 #ifndef STACK_HPP
 #define STACK_HPP
-#define ROAD
 #include "Coord.hpp"
+template<int MAXVALUE>
 class Stack
 {
-    Coord *item;
+    Coord item[MAXVALUE];
+    int topIndex = -1;
 
 public:
     void push(Coord);
     void pop();
     Coord top();
     void clear();
-    bool is_empty();
-    Stack(int);
-    
+    bool isEmpty();
+    Stack();
 };
 
 #endif

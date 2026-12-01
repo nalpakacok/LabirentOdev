@@ -1,6 +1,6 @@
 #ifndef COORD_HPP
 #define COORD_HPP
-#define HEIGHT =20
+#include<iostream>
 class Coord
 {
     int x;
