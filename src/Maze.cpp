@@ -2,8 +2,12 @@
 #include <iostream>
 #include <fstream>
 #include <windows.h>
+#include <chrono>
+#include <iomanip>
 
 using namespace std;
+
+const char DirChr[] = {'S', 'F', 'v', '<', '^', '>'}; // START, FINISH, DOWN, LEFT, UP, RIGHT
 
 bool Maze::isFinished()
 {
@@ -24,7 +28,7 @@ void Maze::drawMap()
         {
             cout << map[y][x];
         }
-        cout << endl;
+        cout << "\n";
     }
 }
 
@@ -101,5 +105,65 @@ void Maze::resetMap()
 void Maze::start()
 {
     system("cls");
+    auto startTime = chrono::steady_clock::now();
+
+    Coord currentCoord = startCoord;
+
+    road.push(currentCoord);
+    map[currentCoord.getY()][currentCoord.getX()] = DirChr[START];
+
     drawMap();
+
+    while (!isFinished() && !road.isEmpty())
+    {
+        if (currentCoord.getX() + 1 < WIDTH && map[currentCoord.getY()][currentCoord.getX() + 1] == ' ')
+        {
+            currentCoord.setX(currentCoord.getX() + 1);
+            road.push(currentCoord);
+            map[currentCoord.getY()][currentCoord.getX()] = DirChr[RIGHT];
+        }
+        else if (currentCoord.getY() + 1 < HEIGHT && map[currentCoord.getY() + 1][currentCoord.getX()] == ' ')
+        {
+            currentCoord.setY(currentCoord.getY() + 1);
+            road.push(currentCoord);
+            map[currentCoord.getY()][currentCoord.getX()] = DirChr[DOWN];
+        }
+        else if (currentCoord.getX() - 1 >= 0 && map[currentCoord.getY()][currentCoord.getX() - 1] == ' ')
+        {
+            currentCoord.setX(currentCoord.getX() - 1);
+            road.push(currentCoord);
+            map[currentCoord.getY()][currentCoord.getX()] = DirChr[LEFT];
+        }
+        else if (currentCoord.getY() - 1 >= 0 && map[currentCoord.getY() - 1][currentCoord.getX()] == ' ')
+        {
+            currentCoord.setY(currentCoord.getY() - 1);
+            road.push(currentCoord);
+
+            map[currentCoord.getY()][currentCoord.getX()] = DirChr[UP];
+        }
+        else
+        {
+            map[road.top().getY()][road.top().getX()] = '.';
+            road.pop();
+            if (road.isEmpty())
+                break;
+            currentCoord = road.top();
+        }
+
+        if (isFinished())
+            map[currentCoord.getY()][currentCoord.getX()] = DirChr[FINISH];
+
+        drawMap();
+    }
+
+    auto endTime = chrono::steady_clock::now(); // Süreyi durdur
+    chrono::duration<double> elapsed = endTime - startTime;
+
+    if (road.isEmpty())
+        cout << "Cikis Bulunamadi!" << endl;
+    else
+        cout << "Basariyla Labirent Bitti." << endl;
+
+    cout << fixed << setprecision(2)
+         << "Gecen sure: " << elapsed.count() << " saniye" << endl;
 }

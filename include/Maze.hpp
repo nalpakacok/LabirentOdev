@@ -2,10 +2,12 @@
 #define MAZE_HPP
 #define HEIGHT 20
 #define WIDTH 50
-#include"Stack.hpp"
+#include "Stack.hpp"
 
 enum Direction
 {
+    START,
+    FINISH,
     DOWN,
     LEFT,
     UP,
