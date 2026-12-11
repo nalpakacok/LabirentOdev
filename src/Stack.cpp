@@ -4,16 +4,13 @@ void Stack::push(const Coord &_item)
 {
     if (topIndex >= MAXVALUE - 1)
         return;
-    item[topIndex + 1] = _item;
     topIndex++;
+    item[topIndex] = _item;
 }
 
 bool Stack::isEmpty() const
 {
-    if (topIndex == -1)
-        return true;
-    else
-        return false;
+    return (topIndex == -1) ? true : false;
 }
 
 void Stack::pop()

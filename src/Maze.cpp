@@ -55,10 +55,11 @@ bool Maze::loadMap()
             continue;
 
         map[y][x] = c;
-        if (c == ' ')
+        if (y == 0 || x == 0 || y == HEIGHT - 1 || x == WIDTH - 1)
         {
-            if (y == 0 || x == 0 || y == HEIGHT - 1 || x == WIDTH - 1)
+            if (c == ' ')
             {
+
                 if (startCoord == Coord())
                 {
                     startCoord.setX(x);
@@ -85,6 +86,7 @@ bool Maze::loadMap()
 
     if (startCoord == Coord() || finishCoord == Coord())
     {
+        cerr << "Labirent'in giris veya cikisi eksik." << endl;
         return false;
     }
 
@@ -110,36 +112,33 @@ void Maze::start()
     Coord currentCoord = startCoord;
 
     road.push(currentCoord);
-    map[currentCoord.getY()][currentCoord.getX()] = DirChr[START];
-
     drawMap();
 
     while (!isFinished() && !road.isEmpty())
     {
         if (currentCoord.getX() + 1 < WIDTH && map[currentCoord.getY()][currentCoord.getX() + 1] == ' ')
         {
+            map[currentCoord.getY()][currentCoord.getX()] = DirChr[RIGHT];
             currentCoord.setX(currentCoord.getX() + 1);
             road.push(currentCoord);
-            map[currentCoord.getY()][currentCoord.getX()] = DirChr[RIGHT];
         }
         else if (currentCoord.getY() + 1 < HEIGHT && map[currentCoord.getY() + 1][currentCoord.getX()] == ' ')
         {
+            map[currentCoord.getY()][currentCoord.getX()] = DirChr[DOWN];
             currentCoord.setY(currentCoord.getY() + 1);
             road.push(currentCoord);
-            map[currentCoord.getY()][currentCoord.getX()] = DirChr[DOWN];
         }
         else if (currentCoord.getX() - 1 >= 0 && map[currentCoord.getY()][currentCoord.getX() - 1] == ' ')
         {
+            map[currentCoord.getY()][currentCoord.getX()] = DirChr[LEFT];
             currentCoord.setX(currentCoord.getX() - 1);
             road.push(currentCoord);
-            map[currentCoord.getY()][currentCoord.getX()] = DirChr[LEFT];
         }
         else if (currentCoord.getY() - 1 >= 0 && map[currentCoord.getY() - 1][currentCoord.getX()] == ' ')
         {
+            map[currentCoord.getY()][currentCoord.getX()] = DirChr[UP];
             currentCoord.setY(currentCoord.getY() - 1);
             road.push(currentCoord);
-
-            map[currentCoord.getY()][currentCoord.getX()] = DirChr[UP];
         }
         else
         {
@@ -151,11 +150,12 @@ void Maze::start()
         }
 
         if (isFinished())
+        {
             map[currentCoord.getY()][currentCoord.getX()] = DirChr[FINISH];
-
+            map[startCoord.getY()][startCoord.getX()] = DirChr[START];
+        }
         drawMap();
     }
-
     auto endTime = chrono::steady_clock::now(); // Süreyi durdur
     chrono::duration<double> elapsed = endTime - startTime;
 
